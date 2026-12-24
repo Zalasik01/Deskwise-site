@@ -18,6 +18,8 @@
   "vars": {
     "CONTATO_REMETENTE": "DeskWise Site <site@deskwise.com.br>"
   }
+  // Rate limit de /api/contato: hoje em memoria do Worker (src/worker.js). Para limite global, adicionar
+  // um binding "ratelimits" ou regra de rate limiting no WAF.
   // Secrets (nunca no repo): RESEND_API_KEY e CONTATO_DESTINO
   // npx wrangler secret put RESEND_API_KEY
   // npx wrangler secret put CONTATO_DESTINO

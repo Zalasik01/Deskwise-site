@@ -9,7 +9,7 @@ import { EMAIL } from '../site.js';
   </div>
   <div class="wrap split split-7-5 split-top" style="padding-bottom:var(--section)">
     <div>
-      <form class="form" id="form-contato" method="post" action="/api/contato" novalidate>
+      <form class="form" id="form-contato" data-email={EMAIL} method="post" action="/api/contato" novalidate>
         <div class="row">
           <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="100" /></div>
           <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required maxlength="120" /></div>
@@ -28,7 +28,7 @@ import { EMAIL } from '../site.js';
         <div class="hp" aria-hidden="true"><label>Não preencha este campo<input name="site" tabindex="-1" autocomplete="off" /></label></div>
         <div><button class="btn btn-primary" type="submit">Enviar mensagem</button></div>
         <div class="notice ok" id="ok" role="status" hidden>Mensagem enviada. Respondemos em até dois dias úteis.</div>
-        <div class="notice err" id="erro" role="alert" hidden></div>
+        <div class="notice err" id="erro" role="alert" tabindex="-1" hidden></div>
       </form>
     </div>
     <aside class="stack">
@@ -42,8 +42,16 @@ import { EMAIL } from '../site.js';
   const form = document.getElementById('form-contato');
   const ok = document.getElementById('ok');
   const err = document.getElementById('erro');
-  const mail = 'contato@deskwise.com.br';
-  const mostrarErro = (html) => { err.innerHTML = html; err.hidden = false; err.focus?.(); };
+  const mail = form.dataset.email;
+  const mostrarErro = (texto, link) => {
+    err.textContent = texto;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link.href; a.textContent = link.texto;
+      err.append(' ', a, '.');
+    }
+    err.hidden = false; err.focus();
+  };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     ok.hidden = true; err.hidden = true;
@@ -59,10 +67,10 @@ import { EMAIL } from '../site.js';
       else {
         const j = await r.json().catch(() => ({}));
         const corpo = encodeURIComponent(`Nome: ${dados.nome}\nEmpresa: ${dados.empresa}\nEquipe: ${dados.equipe}\n\n${dados.mensagem}`);
-        mostrarErro(`${j.mensagem || 'Não foi possível enviar agora.'} Você pode escrever direto para <a href="mailto:${mail}?subject=Contato%20pelo%20site&body=${corpo}">${mail}</a>.`);
+        mostrarErro(`${j.mensagem || 'Não foi possível enviar agora.'} Você pode escrever direto para`, { href: `mailto:${mail}?subject=Contato%20pelo%20site&body=${corpo}`, texto: mail });
       }
     } catch {
-      mostrarErro(`Sem conexão no momento. Escreva para <a href="mailto:${mail}">${mail}</a>.`);
+      mostrarErro('Sem conexão no momento. Escreva para', { href: `mailto:${mail}`, texto: mail });
     }
     btn.disabled = false; btn.textContent = 'Enviar mensagem';
   });
