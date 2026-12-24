@@ -33,6 +33,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: ease; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   margin: 0;
@@ -114,8 +116,10 @@ h2 + p, h3 + p { margin-top: 0.9rem; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.975rem; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-color: var(--line); color: var(--ink); }
 .nav a[aria-current='page'] { border-color: var(--indigo); }
-.nav .btn { padding: 0.65rem 1rem; min-height: 44px; border-bottom: 1.5px solid transparent; font-size: 0.95rem; }
+.nav .btn { padding: 0.65rem 1rem; min-height: 44px; font-size: 0.95rem; border-width: 1.5px; }
 .nav .btn-primary, .nav .btn-primary:hover { color: #fff; }
+.nav .btn-ghost, .nav .btn-ghost:hover { border-color: var(--ink); }
+.nav .btn-primary, .nav .btn-primary:hover { border-color: transparent; }
 .nav .btn-ghost { color: var(--ink); }
 .nav .btn-ghost:hover { color: #fff; }
 
