@@ -1,0 +1,24 @@
+{
+  // Site institucional DeskWise: assets estaticos (Astro) + Worker so para /api/contato.
+  // Dominios: apex e www (o worker redireciona www -> apex). O app fica em app.deskwise.com.br.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deskwise-site",
+  "main": "src/worker.js",
+  "routes": [
+    { "pattern": "deskwise.com.br", "custom_domain": true },
+    { "pattern": "www.deskwise.com.br", "custom_domain": true }
+  ],
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "vars": {
+    "CONTATO_REMETENTE": "DeskWise Site <site@deskwise.com.br>"
+  }
+  // Secrets (nunca no repo): RESEND_API_KEY e CONTATO_DESTINO
+  // npx wrangler secret put RESEND_API_KEY
+  // npx wrangler secret put CONTATO_DESTINO
+}

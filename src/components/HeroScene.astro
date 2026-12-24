@@ -1,0 +1,155 @@
+---
+// Coreografia do hero: mensagem no widget -> chamado na fila -> SLA correndo -> resposta e status.
+// O HTML ja nasce no estado final (sem JS / reduced motion = cena estatica).
+---
+<div class="scene" data-scene data-step="4" role="img" aria-label="Demonstração: o cliente escreve no widget do site, a mensagem vira um chamado na fila com o relógio de SLA correndo, o atendente responde e o status muda para Em atendimento.">
+  <div class="ui site" aria-hidden="true">
+    <div class="ui-bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="right">clienteexemplo.com.br/ajuda</span>
+    </div>
+    <div class="site-body">
+      <span class="sk w60"></span>
+      <span class="sk w90"></span>
+      <span class="sk w75"></span>
+      <div class="widget">
+        <div class="w-head">
+          <span class="av">CE</span>
+          <span><strong>Suporte Cliente Exemplo</strong><small>Online agora</small></span>
+        </div>
+        <div class="w-msgs">
+          <p class="bub them">Olá! Como podemos ajudar?</p>
+          <p class="bub me on" data-at="1">Não consigo emitir a nota fiscal depois da atualização.</p>
+          <div class="swap">
+            <p class="bub them typing" data-at="3" data-hide-at="4"><i></i><i></i><i></i></p>
+            <p class="bub them on" data-at="4">Oi! Já estou vendo o chamado #2412. Pode enviar um print do erro?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="link" aria-hidden="true">
+    <span class="signal on" data-at="2"></span>
+  </div>
+
+  <div class="ui queue-pane" aria-hidden="true">
+    <div class="ui-bar"><span>Fila de chamados</span><span class="right">3 abertos</span></div>
+    <div class="new on" data-at="2">
+      <div class="new-top">
+        <span class="proto">#2412</span>
+        <span class="t">Nota fiscal não emite após atualização</span>
+        <span class="pill bad">Alta</span>
+      </div>
+      <div class="new-who">Cliente Exemplo S.A. &middot; via widget</div>
+      <div class="new-sla">
+        <div class="ring">
+          <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155" pathLength="100"></circle><circle class="arc" cx="18" cy="18" r="15.9155" pathLength="100"></circle></svg>
+          <span class="val"><span class="v-run" data-at="2" data-hide-at="4">15 min</span><span class="v-ok on" data-at="4">ok</span></span>
+        </div>
+        <div class="sla-txt">
+          <strong>Primeira resposta</strong>
+          <span class="swap2">
+            <span class="running" data-at="2" data-hide-at="4">SLA correndo, horário comercial</span>
+            <span class="done on" data-at="4">Respondido em 1 min 12 s</span>
+          </span>
+        </div>
+        <span class="swap2 status">
+          <span class="pill warn" data-at="2" data-hide-at="4">Novo</span>
+          <span class="pill ok on" data-at="4">Em atendimento</span>
+        </span>
+      </div>
+    </div>
+    <ul class="queue">
+      <li>
+        <span class="proto">#2409</span><span class="t">Erro 500 ao exportar relatório</span>
+        <span class="meta"><span class="pill mute">Média</span><span class="sla-bar mid"><b style="width:64%"></b></span></span>
+        <span class="who">Empresa Modelo Ltda.</span>
+      </li>
+      <li>
+        <span class="proto">#2406</span><span class="t">Dúvida sobre integração por API</span>
+        <span class="meta"><span class="pill mute">Baixa</span><span class="sla-bar"><b style="width:28%"></b></span></span>
+        <span class="who">Indústria Exemplo S.A.</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-scene]');
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = [].slice.call(root.querySelectorAll('[data-at]'));
+    function apply(n) {
+      root.setAttribute('data-step', n);
+      els.forEach(function (e) {
+        var at = +e.getAttribute('data-at');
+        var h = e.hasAttribute('data-hide-at') ? +e.getAttribute('data-hide-at') : 99;
+        e.classList.toggle('on', n >= at && n < h);
+      });
+    }
+    apply(0);
+    [[1, 1000], [2, 2500], [3, 4300], [4, 5900]].forEach(function (s) {
+      setTimeout(function () { apply(s[0]); }, s[1]);
+    });
+  })();
+</script>
+
+<style>
+  .scene { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; width: 100%; }
+  @media (min-width: 720px) { .scene { grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1.15fr); } }
+  [data-at] { opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease; }
+  [data-at].on { opacity: 1; }
+  .bub[data-at], .new[data-at] { transform: translateY(8px); }
+  .bub[data-at].on, .new[data-at].on { transform: none; }
+
+  .site { display: flex; flex-direction: column; background: #fff; }
+  .site-body { padding: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+  .sk { display: block; height: 9px; border-radius: 5px; background: #e6ebf3; }
+  .sk.w60 { width: 55%; height: 14px; background: #d8e0ee; margin-bottom: 0.3rem; }
+  .w90 { width: 90%; } .w75 { width: 72%; }
+  .widget { margin-top: auto; align-self: flex-end; width: min(100%, 300px); border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 14px 30px -18px rgb(18 24 43 / 0.45); overflow: hidden; }
+  .w-head { display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.85rem; background: var(--navy); color: #fff; }
+  .w-head strong { display: block; font-size: 0.82rem; }
+  .w-head small { display: block; font-size: 0.72rem; color: #a8e9d2; }
+  .av { width: 30px; height: 30px; border-radius: 50%; background: var(--indigo); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; flex: none; }
+  .w-msgs { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; min-height: 13.2rem; background: #f8fafd; }
+  .bub { margin: 0; max-width: 88%; padding: 0.5rem 0.7rem; border-radius: 12px; font-size: 0.8rem; line-height: 1.35; }
+  .bub.them { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+  .bub.me { background: var(--indigo); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .swap { display: grid; }
+  .swap > * { grid-area: 1 / 1; align-self: start; }
+  .typing { display: inline-flex; gap: 4px; width: fit-content; align-items: center; padding-block: 0.7rem; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa6c0; animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+  /* o sinal: unico uso do degrade completo da marca */
+  .link { position: relative; display: grid; place-items: center; min-height: 3rem; }
+  .signal { display: block; background: var(--signal); border-radius: 3px; }
+  @media (max-width: 719px) { .signal { width: 4px; height: 100%; min-height: 3rem; transform-origin: top; transform: scaleY(0); } .signal.on { transform: scaleY(1); } }
+  @media (min-width: 720px) { .signal { width: 100%; height: 4px; transform-origin: left; transform: scaleX(0); } .signal.on { transform: scaleX(1); } }
+  .signal { transition: opacity 0.2s, transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) !important; }
+
+  .queue-pane { display: flex; flex-direction: column; }
+  .new { margin: 0.75rem; padding: 0.85rem 0.9rem; border: 1.5px solid var(--indigo); border-radius: 10px; background: #fff; box-shadow: 0 0 0 4px var(--indigo-wash); }
+  .new-top { display: flex; align-items: center; gap: 0.6rem; }
+  .new-top .proto { font-weight: 700; font-size: 0.8rem; color: var(--soft); }
+  .new-top .t { font-weight: 600; flex: 1; min-width: 0; }
+  .new-who { color: var(--soft); font-size: 0.8rem; margin: 0.15rem 0 0.7rem; }
+  .new-sla { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+  .sla-txt { display: flex; flex-direction: column; font-size: 0.8rem; flex: 1; min-width: 9rem; }
+  .sla-txt span { color: var(--soft); }
+  .swap2 { display: inline-grid; }
+  .swap2 > * { grid-area: 1 / 1; align-self: start; }
+  .swap2.status { align-self: center; }
+  .ring .val { font-size: 0.7rem; }
+  .ring .val > span { grid-area: 1 / 1; }
+  .ring .val { display: grid; }
+  .scene :global(.ring .arc) { stroke-dashoffset: 0; }
+  .scene[data-step='2'] .arc, .scene[data-step='3'] .arc { stroke-dashoffset: 42; transition: stroke-dashoffset 3.4s linear; }
+  .scene[data-step="4"] .arc { stroke-dashoffset: 42; stroke: var(--mint-ink); transition: stroke-dashoffset 0.4s, stroke 0.4s; }
+  .scene[data-step='4'] .v-ok { color: var(--mint-ink); }
+  .scene .queue-pane .queue { margin-top: auto; }
+  .scene :global(.queue .sla-bar) { display: none; }
+</style>

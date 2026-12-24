@@ -1,0 +1,43 @@
+---
+// Saude da conta por empresa cliente (ficticia). Versao escura.
+const factors = [
+  ['Chamados em aberto', 'Dentro do normal', 82, 'ok'],
+  ['Prazos de SLA cumpridos', '94% nos últimos 30 dias', 94, 'ok'],
+  ['Satisfação (CSAT)', 'Caiu 0,6 ponto', 58, 'warn'],
+  ['Incidentes que afetaram a empresa', '1 no período', 70, 'ok'],
+];
+---
+<div class="ui ui-dark" role="img" aria-label="Exemplo de cartão de saúde da conta: Cliente Exemplo S.A., pontuação 76 de 100, estado de atenção, com fatores de chamados, SLA, satisfação e incidentes.">
+  <div class="ui-bar" aria-hidden="true"><span>Cliente Exemplo S.A.</span><span class="pill warn right">Atenção</span></div>
+  <div class="hc" aria-hidden="true">
+    <div class="score"><strong>76</strong><span>de 100</span></div>
+    <ul>
+      {factors.map((f) => (
+        <li>
+          <div class="l"><span>{f[0]}</span><small>{f[1]}</small></div>
+          <span class="bar"><b class={f[3]} style={`width:${f[2]}%`}></b></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="360" aria-hidden="true">
+    <div class="tabs"><span class="on">Visão geral</span><span>Chamados</span><span>Contatos</span><span>Incidentes</span><span>Satisfação</span></div>
+  </div>
+</div>
+<style>
+  .hc { display: grid; gap: 1.25rem; padding: 1.25rem 1.1rem; }
+  @media (min-width: 560px) { .hc { grid-template-columns: auto 1fr; align-items: center; gap: 2rem; } }
+  .score { display: flex; flex-direction: column; align-items: flex-start; }
+  .score strong { font: 600 4.2rem/1 var(--f-display); letter-spacing: -0.04em; color: #fff; }
+  .score span { color: var(--on-navy-soft); font-size: 0.8rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  li { display: grid; gap: 0.35rem; }
+  .l { display: flex; justify-content: space-between; gap: 1rem; }
+  .l small { color: var(--on-navy-soft); font-size: 0.78rem; }
+  .bar { display: block; height: 6px; border-radius: 3px; background: #26305a; overflow: hidden; }
+  .bar b { display: block; height: 100%; border-radius: 3px; }
+  .bar b.ok { background: #5fe0b4; }
+  .bar b.warn { background: #f4c06a; }
+  .tabs { display: flex; gap: 1.1rem; padding: 0.8rem 1.1rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); font-size: 0.8rem; overflow: hidden; white-space: nowrap; }
+  .tabs .on { color: #fff; font-weight: 600; box-shadow: 0 2px 0 #9db0ff; }
+</style>

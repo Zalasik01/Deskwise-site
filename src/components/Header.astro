@@ -1,0 +1,41 @@
+---
+import { NAV, APP_URL } from '../site.js';
+const { path = '/' } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="DeskWise, página inicial">
+      <img src="/logo.png" width="640" height="138" alt="DeskWise" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-btn>Menu</button>
+    <nav class="nav" id="menu-principal" aria-label="Principal" data-menu>
+      {NAV.map((i) => <a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
+      <a class="btn btn-ghost enter" href={APP_URL}>Entrar</a>
+      <a class="btn btn-primary" href="/contato">Agendar demonstração</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('[data-menu-btn]');
+  const menu = document.querySelector('[data-menu]');
+  if (btn && menu) {
+    const items = () => [btn, ...menu.querySelectorAll('a')];
+    const set = (open) => {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Fechar' : 'Menu';
+    };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (!menu.classList.contains('open')) return;
+      if (e.key === 'Escape') { set(false); btn.focus(); }
+      if (e.key === 'Tab') {
+        const list = items();
+        const first = list[0], last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  }
+</script>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import TicketTimeline from '../components/TicketTimeline.astro';
+import HealthCard from '../components/HealthCard.astro';
+import StatusMock from '../components/StatusMock.astro';
+
+const mods = [
+  { id: 'chamados', t: 'Chamados', d: 'Cada pedido de ajuda vira um chamado com protocolo, urgência, categoria e setor. O histórico completo fica numa linha do tempo, com notas internas separadas do que o cliente vê.', items: ['Protocolo, urgência, categoria e setor', 'Notas internas e respostas ao cliente na mesma linha do tempo', 'Mesclagem de chamados duplicados', 'Apontamento de horas no chamado', 'Campos personalizados para o que sua operação precisa registrar'], vis: 'timeline' },
+  { id: 'sla', t: 'SLA e fila', d: 'Prazos de primeira resposta e de resolução, calculados pelo calendário comercial da sua empresa e pausados quando o chamado depende do cliente.', items: ['Calendário comercial e pausa de SLA', 'Fila “Próximo chamado” para o atendente', 'Distribuição automática entre quem está disponível', 'Disponibilidade do atendente (disponível, ausente)', 'Regras de automação, etiquetas e filtros salvos'] },
+  { id: 'chat', t: 'Chat ao vivo e widget', d: 'Um widget que você incorpora no seu site com poucas linhas. O cliente conversa em tempo real e, se ninguém estiver online, a conversa vira chamado.', items: ['Aparência configurável para combinar com o seu site', 'Horário de atendimento', 'Setores e transferência entre atendentes', 'Sugestão de artigos da base de conhecimento antes de abrir o chamado', 'Notificações em tempo real para o time'] },
+  { id: 'email', t: 'Chamados por e-mail', d: 'Quem escreve para o endereço de suporte da sua empresa abre um chamado automaticamente. A resposta do atendente volta por e-mail e fica registrada no histórico.', items: ['Um endereço de suporte, um chamado por conversa', 'Resposta pelo sistema ou pelo próprio e-mail', 'Mesmo fluxo de SLA, setor e urgência dos outros canais'] },
+  { id: 'portal', t: 'Portal do cliente', d: 'O cliente acompanha e responde seus chamados por um link enviado por e-mail. Não precisa criar conta nem lembrar senha.', items: ['Link seguro por chamado', 'Acompanhamento de status e histórico', 'Resposta direta, com o mesmo registro do atendimento'] },
+  { id: 'conhecimento', t: 'Base de conhecimento', d: 'Artigos que respondem as dúvidas mais comuns, publicados em páginas públicas e sugeridos no widget enquanto o cliente escreve.', items: ['Artigos públicos', 'Sugestão automática no widget', 'Respostas prontas para o time reaproveitar', 'Pesquisa de satisfação (CSAT) ao encerrar o chamado'] },
+  { id: 'saude-da-conta', t: 'Saúde da conta e visão 360', d: 'Uma pontuação por empresa cliente, calculada a partir de chamados, prazos, satisfação e incidentes. Na visão 360, tudo sobre a empresa em uma tela.', items: ['Health score por empresa cliente', 'Chamados, contatos, incidentes e avaliações no mesmo lugar', 'Sinal de risco para o time de sucesso do cliente agir cedo'], vis: 'health' },
+  { id: 'incidentes', t: 'Incidentes e página de status', d: 'Registre o incidente, vincule os chamados afetados e informe os clientes numa página de status pública.', items: ['Linha do tempo de atualizações', 'Componentes e situação atual', 'Página pública para seus clientes consultarem'], vis: 'status' },
+  { id: 'painel', t: 'Painel gerencial', d: 'Volume de chamados, cumprimento de SLA, satisfação e carga por atendente, para o gestor acompanhar e ajustar a operação.', items: ['Indicadores de prazo e de satisfação', 'Visão por atendente, setor e empresa cliente', 'Filtros salvos para repetir as consultas de sempre'] },
+  { id: 'acesso', t: 'Acesso e controle', d: 'Login com Google, verificação em duas etapas e permissões por módulo, em um ambiente isolado para cada empresa.', items: ['SSO com Google', '2FA', 'Permissões por módulo', 'PWA para usar no celular'] },
+];
+---
+<Base path="/recursos" title="Recursos" description="Chamados, SLA, chat ao vivo, e-mail, portal do cliente, base de conhecimento, saúde da conta, incidentes e painel gerencial do DeskWise.">
+  <div class="wrap page-head">
+    <h1>Tudo o que o suporte B2B de software precisa, no mesmo lugar</h1>
+    <p class="lede">Do primeiro contato do cliente ao relatório do gestor. Estes são os módulos que já existem no DeskWise.</p>
+    <ul class="toc" aria-label="Módulos">
+      {mods.map((m) => <li><a href={`#${m.id}`}>{m.t}</a></li>)}
+    </ul>
+  </div>
+  <div class="wrap" style="padding-bottom:var(--section)">
+    {mods.map((m) => (
+      <section class="module" id={m.id}>
+        <div>
+          <h2>{m.t}</h2>
+        </div>
+        <div>
+          <p class="lede">{m.d}</p>
+          <ul class="check">{m.items.map((i) => <li>{i}</li>)}</ul>
+          {m.vis === 'timeline' && <div style="margin-top:1.5rem;max-width:560px"><TicketTimeline /></div>}
+          {m.vis === 'health' && <div style="margin-top:1.5rem;max-width:640px"><HealthCard /></div>}
+          {m.vis === 'status' && <div style="margin-top:1.5rem;max-width:640px"><StatusMock /></div>}
+        </div>
+      </section>
+    ))}
+    <aside class="module" style="border-top:1px solid var(--line)">
+      <div><h2>Planejado</h2></div>
+      <div>
+        <p class="soft">Ainda não existem e não têm data: atendimento por WhatsApp, integrações com Jira e GitHub e recursos de inteligência artificial.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="/contato">Agendar demonstração</a></div>
+      </div>
+    </aside>
+  </div>
+</Base>

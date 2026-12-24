@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../site.js';
+---
+<Base path="/contato" title="Contato e demonstração" description="Agende uma demonstração do DeskWise ou fale com a gente sobre planos e a sua operação de suporte.">
+  <div class="wrap page-head">
+    <h1>Vamos conversar sobre o suporte da sua empresa</h1>
+    <p class="lede">Conte um pouco sobre o seu time e respondemos por e-mail para combinar a demonstração.</p>
+  </div>
+  <div class="wrap split split-7-5 split-top" style="padding-bottom:var(--section)">
+    <div>
+      <form class="form" id="form-contato" method="post" action="/api/contato" novalidate>
+        <div class="row">
+          <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="100" /></div>
+          <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required maxlength="120" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">E-mail de trabalho</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+          <div class="field">
+            <label for="equipe">Tamanho da equipe de suporte</label>
+            <select id="equipe" name="equipe" required>
+              <option value="">Selecione</option>
+              <option>1 a 3 pessoas</option><option>4 a 10 pessoas</option><option>11 a 30 pessoas</option><option>Mais de 30 pessoas</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required maxlength="2000"></textarea><p class="hint">Como é o suporte hoje? Quais canais vocês usam?</p></div>
+        <div class="hp" aria-hidden="true"><label>Não preencha este campo<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+        <div><button class="btn btn-primary" type="submit">Enviar mensagem</button></div>
+        <div class="notice ok" id="ok" role="status" hidden>Mensagem enviada. Respondemos em até dois dias úteis.</div>
+        <div class="notice err" id="erro" role="alert" hidden></div>
+      </form>
+    </div>
+    <aside class="stack">
+      <h2 style="font-size:1.4rem">Prefere e-mail?</h2>
+      <p>Escreva direto para <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      <p class="soft small">Usamos os dados do formulário apenas para responder ao seu contato. Veja a <a href="/privacidade">política de privacidade</a>.</p>
+    </aside>
+  </div>
+</Base>
+<script>
+  const form = document.getElementById('form-contato');
+  const ok = document.getElementById('ok');
+  const err = document.getElementById('erro');
+  const mail = 'contato@deskwise.com.br';
+  const mostrarErro = (html) => { err.innerHTML = html; err.hidden = false; err.focus?.(); };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    ok.hidden = true; err.hidden = true;
+    const dados = Object.fromEntries(new FormData(form));
+    for (const k of ['nome', 'empresa', 'email', 'equipe', 'mensagem']) {
+      if (!String(dados[k] || '').trim()) { mostrarErro('Preencha todos os campos antes de enviar.'); form.elements[k].focus(); return; }
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      const r = await fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+      if (r.ok) { form.reset(); ok.hidden = false; }
+      else {
+        const j = await r.json().catch(() => ({}));
+        const corpo = encodeURIComponent(`Nome: ${dados.nome}\nEmpresa: ${dados.empresa}\nEquipe: ${dados.equipe}\n\n${dados.mensagem}`);
+        mostrarErro(`${j.mensagem || 'Não foi possível enviar agora.'} Você pode escrever direto para <a href="mailto:${mail}?subject=Contato%20pelo%20site&body=${corpo}">${mail}</a>.`);
+      }
+    } catch {
+      mostrarErro(`Sem conexão no momento. Escreva para <a href="mailto:${mail}">${mail}</a>.`);
+    }
+    btn.disabled = false; btn.textContent = 'Enviar mensagem';
+  });
+</script>

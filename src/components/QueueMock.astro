@@ -1,0 +1,26 @@
+---
+// Fila do atendente com o botao "Proximo chamado". Dados ficticios.
+const rows = [
+  { p: '#2412', t: 'Nota fiscal não emite após atualização', w: 'Cliente Exemplo S.A.', u: 'Alta', c: 'bad', s: 88, tone: 'late', next: true },
+  { p: '#2409', t: 'Erro 500 ao exportar relatório', w: 'Empresa Modelo Ltda.', u: 'Média', c: 'warn', s: 64, tone: 'mid' },
+  { p: '#2406', t: 'Dúvida sobre integração por API', w: 'Indústria Exemplo S.A.', u: 'Baixa', c: 'mute', s: 28, tone: '' },
+  { p: '#2404', t: 'Acesso de novo usuário', w: 'Comércio Modelo ME', u: 'Baixa', c: 'mute', s: 18, tone: '' },
+];
+---
+<div class="ui" role="img" aria-label="Exemplo de fila de chamados ordenada pelo prazo de SLA, com o botão Próximo chamado.">
+  <div class="ui-bar" aria-hidden="true"><span>Minha fila</span><span class="pill ok right">Disponível</span></div>
+  <ul class="queue" aria-hidden="true">
+    {rows.map((r) => (
+      <li class={r.next ? 'is-next' : ''}>
+        <span class="proto">{r.p}</span><span class="t">{r.t}</span>
+        <span class="meta"><span class={`pill ${r.c}`}>{r.u}</span><span class={`sla-bar ${r.tone}`}><b style={`width:${r.s}%`}></b></span></span>
+        <span class="who">{r.w}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="foot" aria-hidden="true"><span class="btn btn-primary">Próximo chamado</span><span class="soft small">Distribuição automática ativa</span></div>
+</div>
+<style>
+  .foot { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .foot .btn { padding: 0.6rem 1rem; min-height: 40px; font-size: 0.9rem; }
+</style>

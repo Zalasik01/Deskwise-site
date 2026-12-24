@@ -1,0 +1,35 @@
+---
+// Pagina de status publica (ficticia) com barras de uptime de 30 dias.
+const days = (seed, bad = []) => Array.from({ length: 30 }, (_, i) => (bad.includes(i) ? 'bad' : seed.includes(i) ? 'warn' : 'ok'));
+const comps = [
+  ['Aplicação web', days([], []), 'Operacional', 'ok'],
+  ['Chat ao vivo', days([22], [23]), 'Operacional', 'ok'],
+  ['Recebimento de e-mails', days([9, 10], []), 'Degradado', 'warn'],
+];
+---
+<div class="ui" role="img" aria-label="Exemplo de página de status pública com componentes, situação atual e barras de disponibilidade dos últimos 30 dias.">
+  <div class="ui-bar" aria-hidden="true"><span>Status do Cliente Exemplo Software</span></div>
+  <div class="banner" aria-hidden="true"><span class="pill warn">Incidente em andamento</span><strong>Atraso no recebimento de chamados por e-mail</strong><small>Identificado às 14:05. Estamos acompanhando.</small></div>
+  <ul class="comps" aria-hidden="true">
+    {comps.map((c) => (
+      <li>
+        <div class="top"><span>{c[0]}</span><span class={`pill ${c[3]}`}>{c[2]}</span></div>
+        <div class="days">{c[1].map((d) => <i class={d}></i>)}</div>
+        <div class="axis"><small>30 dias atrás</small><small>hoje</small></div>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .banner { padding: 1rem 1.1rem; display: grid; gap: 0.35rem; justify-items: start; background: var(--amber-wash); border-bottom: 1px solid var(--line); }
+  .banner small { color: #6b4b17; }
+  .comps { list-style: none; margin: 0; padding: 0.4rem 1.1rem 1rem; }
+  .comps li { padding: 0.9rem 0 0.2rem; }
+  .comps li + li { border-top: 1px solid var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-weight: 600; }
+  .days { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; height: 26px; }
+  .days i { border-radius: 2px; background: #3fbf94; }
+  .days i.warn { background: #e6a23c; }
+  .days i.bad { background: #d9534f; }
+  .axis { display: flex; justify-content: space-between; color: var(--soft); margin-top: 0.3rem; }
+</style>

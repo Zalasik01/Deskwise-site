@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroScene from '../components/HeroScene.astro';
+import QueueMock from '../components/QueueMock.astro';
+import HealthCard from '../components/HealthCard.astro';
+import StatusMock from '../components/StatusMock.astro';
+import { APP_URL } from '../site.js';
+
+const faq = [
+  ['Para que tipo de empresa o DeskWise serve?', 'Para empresas que vendem software e atendem outras empresas: times de suporte, sucesso do cliente e gestores que precisam organizar chamados, prazos e a relação com cada conta.'],
+  ['Preciso instalar alguma coisa?', 'Não. O DeskWise roda no navegador e também como app no celular (PWA). Para o chat, você cola um pequeno trecho de código no seu site e o widget aparece.'],
+  ['Meu cliente precisa criar conta para abrir um chamado?', 'Não. Ele pode escrever pelo widget, mandar um e-mail ou usar o portal. Para acompanhar e responder, recebe um link por e-mail.'],
+  ['Como vocês tratam os dados da minha empresa?', 'Cada empresa fica isolada das demais, com permissões por módulo, login com Google e verificação em duas etapas. Os detalhes estão na página de segurança.'],
+  ['Quanto custa?', 'Os planos dependem do tamanho da equipe e do que você precisa usar. Fale com a gente e montamos uma proposta.'],
+  ['Posso testar antes de contratar?', 'Pode. Agende uma demonstração e mostramos o fluxo completo com os seus cenários de suporte.'],
+];
+---
+<Base
+  home
+  path="/"
+  title="DeskWise: helpdesk para suporte B2B de software"
+  description="Chamados, chat ao vivo, e-mail e portal na mesma fila, com SLA, base de conhecimento e saúde da conta por cliente. Feito para empresas de software que atendem empresas."
+>
+  <!-- 1. hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Cada mensagem do cliente vira um chamado com prazo.</h1>
+        <p class="lede">O DeskWise reúne chat do seu site, e-mail e portal numa fila só, com SLA no horário comercial e o histórico de cada empresa cliente à mão. Feito para quem vende software e precisa sustentar o suporte.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contato">Agendar demonstração</a>
+          <a class="btn btn-ghost" href={APP_URL}>Acessar o app</a>
+        </div>
+      </div>
+      <div class="hero-scene"><HeroScene /></div>
+    </div>
+  </section>
+
+  <!-- 2. tres entradas -->
+  <section class="section band" id="entradas">
+    <div class="wrap split split-5-7">
+      <div>
+        <h2>Um atendimento, três entradas</h2>
+        <p class="lede">O cliente fala pelo canal que preferir. Para o time, tudo chega no mesmo lugar, com protocolo, urgência e prazo.</p>
+        <ul class="ruled">
+          <li><h3>Widget no seu site</h3><p>Chat ao vivo com a sua aparência, horário de atendimento, setores e transferência entre atendentes.</p></li>
+          <li><h3>E-mail</h3><p>O e-mail enviado para o endereço de suporte abre um chamado. As respostas voltam pelo mesmo caminho.</p></li>
+          <li><h3>Portal do cliente</h3><p>O cliente acompanha e responde pelo link que recebe no e-mail, sem criar senha.</p></li>
+        </ul>
+      </div>
+      <div class="merge" role="img" aria-label="Três entradas, widget, e-mail e portal, convergindo para uma única fila de chamados.">
+        <div class="merge-in" aria-hidden="true">
+          <div class="ch"><b>Widget</b><span>“Meu relatório não abre”</span></div>
+          <div class="ch"><b>E-mail</b><span>Assunto: Erro na emissão</span></div>
+          <div class="ch"><b>Portal</b><span>Nova resposta do cliente</span></div>
+        </div>
+        <svg class="merge-svg" viewBox="0 0 80 240" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 40 C40 40 40 120 80 120 M0 120 H80 M0 200 C40 200 40 120 80 120" fill="none" stroke="#3b4fd8" stroke-width="2" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="merge-out" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-bar"><span>Fila única</span><span class="right">protocolo, urgência, SLA</span></div>
+            <ul class="queue">
+              <li><span class="proto">#2415</span><span class="t">Meu relatório não abre</span><span class="meta"><span class="pill">Widget</span></span><span class="who">Empresa Modelo Ltda.</span></li>
+              <li><span class="proto">#2414</span><span class="t">Erro na emissão</span><span class="meta"><span class="pill">E-mail</span></span><span class="who">Cliente Exemplo S.A.</span></li>
+              <li><span class="proto">#2412</span><span class="t">Nota fiscal não emite</span><span class="meta"><span class="pill">Portal</span></span><span class="who">Cliente Exemplo S.A.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SLA e fila -->
+  <section class="section" id="sla">
+    <div class="wrap split split-6-6">
+      <div class="order-2"><QueueMock /></div>
+      <div>
+        <h2>O atendente abre a fila e clica em Próximo chamado</h2>
+        <p class="lede">Sem escolher no olho o que atender primeiro. A fila segue urgência e prazo, e a distribuição automática reparte o trabalho entre quem está disponível.</p>
+        <ul class="check">
+          <li>SLA com calendário comercial: o relógio só corre no horário que você definiu.</li>
+          <li>Pausa do prazo quando o chamado espera o cliente.</li>
+          <li>Disponibilidade do atendente: quem está ausente não recebe chamados.</li>
+          <li>Apontamento de horas direto no chamado.</li>
+        </ul>
+        <a class="link-quiet" href="/recursos#chamados">Ver como os chamados funcionam</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. saude da conta (escura) -->
+  <section class="section dark on-dark" id="saude">
+    <div class="wrap split split-5-7 split-top">
+      <div>
+        <h2>Saiba quais clientes estão esfriando antes que peçam para sair</h2>
+        <p class="lede">A saúde da conta cruza chamados abertos, prazos cumpridos, satisfação e incidentes de cada empresa cliente, e resume tudo numa pontuação.</p>
+        <p>Abra a visão 360 de uma empresa e veja chamados, contatos, incidentes e avaliações no mesmo lugar. O time de sucesso do cliente chega na conversa com contexto, não com achismo.</p>
+        <a href="/recursos#saude-da-conta">Conhecer a saúde da conta</a>
+      </div>
+      <HealthCard />
+    </div>
+  </section>
+
+  <!-- 5. base de conhecimento -->
+  <section class="section" id="conhecimento">
+    <div class="wrap split split-7-5">
+      <div class="kb ui" role="img" aria-label="Exemplo do widget sugerindo artigos da base de conhecimento enquanto o cliente digita a dúvida.">
+        <div class="ui-bar" aria-hidden="true"><span>Suporte Cliente Exemplo</span><span class="right">Online agora</span></div>
+        <div class="kb-body" aria-hidden="true">
+          <div class="bub-me">Como altero o certificado digital?</div>
+          <p class="kb-label">Isto pode ajudar antes de abrir um chamado:</p>
+          <ul>
+            <li><b>Trocar o certificado digital</b><span>Passo a passo em 4 etapas</span></li>
+            <li><b>Certificado vencido: o que fazer</b><span>Artigo público</span></li>
+          </ul>
+          <span class="btn btn-ghost small-btn">Não resolveu? Falar com um atendente</span>
+        </div>
+      </div>
+      <div>
+        <h2>A resposta certa aparece antes do chamado existir</h2>
+        <p class="lede">Os artigos da base de conhecimento são sugeridos no widget enquanto o cliente escreve, e cada artigo tem uma página pública para o cliente consultar a qualquer hora.</p>
+        <ul class="check">
+          <li>Respostas prontas para o time responder rápido e no mesmo tom.</li>
+          <li>Menos chamados repetidos e mais tempo para os casos difíceis.</li>
+          <li>Pesquisa de satisfação (CSAT) ao fechar o chamado.</li>
+        </ul>
+        <a class="link-quiet" href="/recursos#conhecimento">Ver a base de conhecimento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. incidentes -->
+  <section class="section band" id="incidentes">
+    <div class="wrap split split-5-7">
+      <div>
+        <h2>Quando algo cai, todo mundo fica sabendo no lugar certo</h2>
+        <p class="lede">Registre um incidente, vincule os chamados afetados e publique a situação numa página de status pública. Seus clientes param de perguntar “está fora do ar?” e passam a olhar a página.</p>
+        <ul class="check">
+          <li>Componentes, situação atual e histórico dos últimos dias.</li>
+          <li>Atualizações do incidente do primeiro aviso à resolução.</li>
+          <li>Chamados repetidos podem ser mesclados num só.</li>
+        </ul>
+        <a class="link-quiet" href="/recursos#incidentes">Ver incidentes e página de status</a>
+      </div>
+      <StatusMock />
+    </div>
+  </section>
+
+  <!-- 7. controle e seguranca -->
+  <section class="section" id="seguranca">
+    <div class="wrap">
+      <div class="head">
+        <h2>Cada empresa no seu quadrado, cada pessoa com o acesso que precisa</h2>
+        <p class="lede">Nada de selo para enfeitar. Aqui estão os controles que existem no produto.</p>
+      </div>
+      <ul class="ruled cols-2">
+        <li><h3>Multiempresa isolado</h3><p>Os dados de cada empresa ficam separados por tenant. Uma conta não enxerga a outra.</p></li>
+        <li><h3>Permissões por módulo</h3><p>Defina quem vê, cria, edita ou apaga em cada parte do sistema.</p></li>
+        <li><h3>Login com Google</h3><p>Entrada única (SSO) com a conta Google da empresa, sem mais uma senha para gerenciar.</p></li>
+        <li><h3>Verificação em duas etapas</h3><p>2FA para proteger o acesso de quem atende e de quem administra.</p></li>
+        <li><h3>Feito com a LGPD em mente</h3><p>Coleta limitada ao que o atendimento precisa e canal para pedidos dos titulares.</p></li>
+        <li><h3>Você escolhe o que o cliente vê</h3><p>Notas internas ficam só para o time. O cliente enxerga apenas o que foi enviado a ele.</p></li>
+      </ul>
+      <p style="margin-top:1.5rem"><a class="link-quiet" href="/seguranca">Ler sobre segurança e privacidade</a></p>
+    </div>
+  </section>
+
+  <!-- 8. para quem -->
+  <section class="section band" id="para-quem">
+    <div class="wrap split split-5-7">
+      <figure class="photo" style="margin:0;aspect-ratio:3/2">
+        <img src="/img/atendente.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Atendente de suporte sorrindo, de headset, em uma fileira de estações de trabalho de um time de atendimento." />
+      </figure>
+      <div>
+        <h2>Para quem atende cliente de software todos os dias</h2>
+        <p><strong>Times de suporte</strong> ganham uma fila clara, respostas prontas e o contexto do cliente na tela, sem caçar informação em três ferramentas.</p>
+        <p><strong>Sucesso do cliente</strong> acompanha a saúde de cada conta e enxerga o risco enquanto ainda dá tempo de agir.</p>
+        <p><strong>Gestores</strong> têm um painel com volume, prazos, satisfação e carga por atendente para decidir com número, não com impressão.</p>
+        <a class="link-quiet" href="/como-funciona">Ver como funciona na prática</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. roadmap -->
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="road">
+        <div>
+          <h2>O que vem por aí</h2>
+          <p class="soft">Itens planejados, sem data prometida. O que está nesta página hoje já existe no produto.</p>
+        </div>
+        <ul>
+          <li><span class="pill mute">Planejado</span> Atendimento por WhatsApp</li>
+          <li><span class="pill mute">Planejado</span> Integrações com Jira e GitHub</li>
+          <li><span class="pill mute">Planejado</span> Recursos de inteligência artificial</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CTA + FAQ -->
+  <section class="section band" id="duvidas">
+    <div class="wrap split split-5-7 split-top">
+      <div>
+        <h2>Veja o DeskWise com os seus cenários de suporte</h2>
+        <p class="lede">Em uma conversa curta, mostramos o fluxo completo e respondemos o que for específico da sua operação.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contato">Agendar demonstração</a>
+          <a class="btn btn-ghost" href="/contato">Falar com a gente</a>
+        </div>
+      </div>
+      <div class="faq">
+        <h3 class="sr-only">Perguntas frequentes</h3>
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6rem); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 1080px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+  .hero-copy h1 { margin-bottom: 1.4rem; font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.7rem); }
+  .hero-copy .lede { margin-bottom: 2rem; }
+  .order-2 { order: 2; }
+  @media (max-width: 959px) { .order-2 { order: 0; } }
+
+  .merge { display: grid; gap: 1rem; align-items: center; }
+  @media (min-width: 720px) { .merge { grid-template-columns: minmax(0, 0.8fr) 4rem minmax(0, 1.2fr); gap: 0; } }
+  .merge-in { display: grid; gap: 0.75rem; }
+  .ch { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.85rem 1rem; display: grid; }
+  .ch b { font-family: var(--f-display); font-weight: 600; }
+  .ch span { color: var(--soft); font-size: 0.85rem; }
+  .merge-svg { display: none; width: 100%; height: 100%; min-height: 220px; }
+  @media (min-width: 720px) { .merge-svg { display: block; } }
+
+  .kb-body { padding: 1.1rem; display: grid; gap: 0.8rem; justify-items: start; }
+  .bub-me { background: var(--indigo); color: #fff; padding: 0.55rem 0.85rem; border-radius: 12px 12px 3px 12px; justify-self: end; }
+  .kb-label { margin: 0; color: var(--soft); font-size: 0.82rem; }
+  .kb-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; width: 100%; }
+  .kb-body li { border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.85rem; display: grid; }
+  .kb-body li span { color: var(--soft); font-size: 0.8rem; }
+  .small-btn { padding: 0.55rem 0.9rem; min-height: 40px; font-size: 0.85rem; }
+
+  .road { display: grid; gap: 1.5rem; border: 1.5px dashed #aab6cf; border-radius: var(--r-l); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  @media (min-width: 860px) { .road { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .road h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .road ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .road li { display: flex; gap: 0.75rem; align-items: center; }
+</style>
