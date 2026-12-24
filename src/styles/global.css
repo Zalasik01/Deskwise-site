@@ -291,6 +291,36 @@ h2 + p, h3 + p { margin-top: 0.9rem; }
 .faq details[open] summary::after { content: '\2212'; }
 .faq details p { color: var(--soft); padding-right: 2.5rem; }
 
+/* planos */
+.calc { display: grid; gap: 1.5rem 4rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--navy); color: var(--on-navy); border-radius: var(--r-l); }
+@media (min-width: 860px) { .calc { grid-template-columns: 1fr 1fr; } }
+.calc label { display: block; font: 600 1.15rem/1.3 var(--f-display); color: #fff; margin-bottom: 1.1rem; }
+.calc-campo { display: flex; align-items: center; gap: 1.25rem; }
+.calc-campo input[type='range'] { flex: 1; min-width: 0; height: 44px; accent-color: var(--mint); cursor: pointer; }
+.calc-campo input[type='number'] { width: 6rem; min-height: 48px; padding: 0.5rem 0.75rem; font: 600 1.25rem var(--f-text); text-align: center; color: var(--ink); background: #fff; border: 0; border-radius: 10px; }
+.calc :focus-visible { outline-color: #9db0ff; }
+.calc-out p { margin: 0; color: var(--on-navy-soft); }
+.calc-out .calc-valor { font: 600 clamp(2.4rem, 1.4rem + 3.4vw, 3.6rem)/1.1 var(--f-display); letter-spacing: -0.03em; color: #fff; margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+.calc-valor small { font: 500 1.05rem var(--f-text); letter-spacing: 0; color: var(--on-navy-soft); }
+.precos { width: 100%; margin-top: 2.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.precos th, .precos td { padding: 1.1rem 1rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+.precos th:first-child { text-align: left; }
+.precos thead th { font-size: 0.9rem; font-weight: 600; color: var(--soft); }
+.precos tbody th { font: 600 1.15rem/1.3 var(--f-display); width: 34%; }
+.precos tbody th span { display: block; margin-top: 0.3rem; font: 400 0.95rem/1.45 var(--f-text); color: var(--soft); letter-spacing: 0; }
+.precos .is-melhor { background: var(--indigo-wash); }
+.precos .is-melhor strong { color: var(--indigo-ink); }
+@media (max-width: 760px) {
+  .precos, .precos tbody, .precos tr, .precos th, .precos td { display: block; width: auto; }
+  .precos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .precos tr { padding: 1.1rem 1rem; border-bottom: 1px solid var(--line); }
+  .precos tbody th { width: auto; padding: 0 0 0.6rem; border: 0; }
+  .precos td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border: 0; }
+  .precos td::before { content: attr(data-r); color: var(--soft); }
+}
+.precos-recursos { display: grid; gap: 0.35rem 2rem; }
+@media (min-width: 640px) { .precos-recursos { grid-template-columns: 1fr 1fr; } }
+
 /* formulario */
 .form { display: grid; gap: 1.1rem; }
 .form .row { display: grid; gap: 1.1rem; }

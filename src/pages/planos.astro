@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { PLANOS, reais, mensalidade, maisBarato } from '../planos.js';
+
+const INICIAL = 6;
+const melhor = maisBarato(PLANOS, INICIAL);
+const recursos = [
+  'Chamados com SLA e calendário comercial', 'Chat ao vivo e widget no seu site', 'Chamados por e-mail',
+  'Portal do cliente sem senha', 'Base de conhecimento pública', 'Incidentes e página de status',
+  'Regras de automação e respostas prontas', 'Saúde da conta e visão 360', 'Painel gerencial e pesquisa de satisfação',
+  'Login com Google, 2FA e permissões por módulo',
+];
+const faq = [
+  ['O que conta como usuário?', 'Cada pessoa da sua equipe com acesso ativo ao DeskWise. Os seus clientes não contam: eles usam o chat, o e-mail e o portal sem conta e sem custo.'],
+  ['Existe algum recurso só nos planos maiores?', 'Não. Todos os planos têm os mesmos recursos. O que muda é a quantidade de usuários e o preço por usuário a mais.'],
+  ['Posso mudar de plano depois?', 'Pode. O administrador simula e pede a mudança dentro do app, na tela Assinatura. A nossa equipe confirma antes de alterar o contrato.'],
+  ['Como começo?', 'Fale com a gente. Mostramos o produto com os seus cenários e deixamos a sua empresa configurada para abrir o primeiro chamado.'],
+];
+---
+<Base path="/planos" title="Planos e preços" description="Um valor fixo por mês com usuários inclusos e um preço por usuário a mais. Todos os recursos do DeskWise em todos os planos.">
+  <div class="wrap page-head">
+    <h1>Todos os recursos em todos os planos</h1>
+    <p class="lede">Você paga um valor fixo por mês, que já inclui alguns usuários, e um valor por usuário a mais. Diga o tamanho da equipe e veja a conta.</p>
+  </div>
+
+  <div class="wrap" style="padding-bottom:var(--section)" id="calculadora">
+    <div class="calc">
+      <div class="calc-in">
+        <label for="usuarios">Quantas pessoas atendem na sua empresa?</label>
+        <div class="calc-campo">
+          <input id="faixa" type="range" min="1" max="80" value={INICIAL} aria-label="Quantidade de usuários" />
+          <input id="usuarios" type="number" min="1" max="9999" inputmode="numeric" value={INICIAL} />
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="calc-valor"><span id="valor">{reais(melhor.valor)}</span> <small>por mês</small></p>
+        <p id="conta">No plano {melhor.plano.nome}: {reais(melhor.plano.valorBase)} de base mais {INICIAL - melhor.plano.usuariosInclusos} usuários a {reais(melhor.plano.valorUsuarioAdicional)} cada.</p>
+      </div>
+    </div>
+
+    <div class="precos-rolagem">
+      <table class="precos">
+        <caption class="sr-only">Comparação dos planos</caption>
+        <thead><tr><th scope="col">Plano</th><th scope="col">Valor fixo por mês</th><th scope="col">Usuários inclusos</th><th scope="col">Usuário a mais</th><th scope="col">Máximo</th><th scope="col">Para a sua equipe</th></tr></thead>
+        <tbody id="linhas">
+          {PLANOS.map((p) => {
+            const v = mensalidade(p, INICIAL);
+            return (
+              <tr class={p.id === melhor.plano.id ? 'is-melhor' : undefined}>
+                <th scope="row">{p.nome}<span>{p.descricao}</span></th>
+                <td data-r="Valor fixo por mês">{reais(p.valorBase)}</td>
+                <td data-r="Usuários inclusos">{p.usuariosInclusos}</td>
+                <td data-r="Usuário a mais">{reais(p.valorUsuarioAdicional)}</td>
+                <td data-r="Máximo">{p.maximoUsuarios ?? 'Sem limite'}</td>
+                <td data-r="Para a sua equipe"><strong>{v == null ? 'Não comporta' : reais(v)}</strong></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div class="btn-row" style="margin-top:2rem"><a class="btn btn-primary" href="/contato">Agendar demonstração</a></div>
+  </div>
+
+  <section class="section band">
+    <div class="wrap split split-5-7 split-top">
+      <div>
+        <h2>O que está incluído</h2>
+        <p class="soft">Em qualquer plano, desde o primeiro usuário. Veja os detalhes em <a href="/recursos">recursos</a>.</p>
+      </div>
+      <ul class="check precos-recursos">{recursos.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split-5-7 split-top">
+      <h2>Dúvidas sobre os planos</h2>
+      <div class="faq">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { PLANOS, reais, mensalidade, maisBarato } from '../planos.js';
+
+  let planos = PLANOS;
+  const campo = document.getElementById('usuarios');
+  const faixa = document.getElementById('faixa');
+  const linhas = document.getElementById('linhas');
+
+  const celula = (rotulo, texto) => {
+    const td = document.createElement('td');
+    td.dataset.r = rotulo;
+    td.textContent = texto;
+    return td;
+  };
+
+  function mostrar() {
+    const n = Math.floor(Number(campo.value));
+    if (!(n >= 1)) return; // campo vazio enquanto digita: mantem a ultima conta
+    const melhor = maisBarato(planos, n);
+    linhas.replaceChildren(...planos.map((p) => {
+      const tr = document.createElement('tr');
+      if (melhor && p.id === melhor.plano.id) tr.className = 'is-melhor';
+      const th = document.createElement('th');
+      th.scope = 'row';
+      const descricao = document.createElement('span');
+      descricao.textContent = p.descricao || '';
+      th.append(p.nome, descricao);
+      const v = mensalidade(p, n);
+      const total = celula('Para a sua equipe', '');
+      const forte = document.createElement('strong');
+      forte.textContent = v == null ? 'Não comporta' : reais(v);
+      total.append(forte);
+      tr.append(th, celula('Valor fixo por mês', reais(p.valorBase)), celula('Usuários inclusos', p.usuariosInclusos),
+        celula('Usuário a mais', reais(p.valorUsuarioAdicional)), celula('Máximo', p.maximoUsuarios ?? 'Sem limite'), total);
+      return tr;
+    }));
+    const valor = document.getElementById('valor');
+    const conta = document.getElementById('conta');
+    valor.nextElementSibling.hidden = !melhor;
+    if (!melhor) { valor.textContent = 'Sob consulta'; conta.textContent = 'Fale com a gente para uma equipe desse tamanho.'; return; }
+    const { plano } = melhor;
+    const extras = Math.max(0, n - plano.usuariosInclusos);
+    valor.textContent = reais(melhor.valor);
+    conta.textContent = extras === 0
+      ? `No plano ${plano.nome}, que já inclui ${plano.usuariosInclusos} usuários.`
+      : `No plano ${plano.nome}: ${reais(plano.valorBase)} de base mais ${extras} ${extras === 1 ? 'usuário' : 'usuários'} a ${reais(plano.valorUsuarioAdicional)}${extras === 1 ? '' : ' cada'}.`;
+  }
+
+  campo.addEventListener('input', () => { faixa.value = campo.value || '1'; mostrar(); });
+  faixa.addEventListener('input', () => { campo.value = faixa.value; mostrar(); });
+
+  // Precos vigentes, cadastrados no app. Sem resposta, ficam os do build.
+  fetch('/api/planos', { headers: { Accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((lista) => { if (Array.isArray(lista) && lista.length) { planos = lista; mostrar(); } })
+    .catch(() => {});
+</script>

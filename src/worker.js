@@ -98,6 +98,20 @@ async function contato(request, env) {
 // Mantida em sync com APP_URL de src/site.js (o Worker nao importa o codigo do Astro).
 const APP_ORIGIN = 'https://app.deskwise.com.br';
 
+// Tabela publica de precos: vem do app, com cache curto na borda. Falhou ou demorou: 503, e a pagina usa os valores do build.
+async function planos() {
+  try {
+    const r = await fetch(`${APP_ORIGIN}/api/publico/planos`, {
+      headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(3000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 0 } },
+    });
+    const lista = r.ok ? await r.json() : null;
+    if (!Array.isArray(lista)) return json({ mensagem: 'Planos indisponíveis agora.' }, 503);
+    return new Response(JSON.stringify(lista), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+  } catch {
+    return json({ mensagem: 'Planos indisponíveis agora.' }, 503);
+  }
+}
+
 // Proxy transparente para a aplicacao: mesmo metodo, headers, body, path e query; sem seguir redirect.
 function proxyParaApp(request) {
   const url = new URL(request.url);
@@ -120,6 +134,7 @@ export default {
     }
 
     if (pathname === '/api/contato') return contato(request, env);
+    if (pathname === '/api/planos' && request.method === 'GET') return planos();
 
     // Paginas do site: assets estaticos. Tudo que nao existir la (embed.js, /api/*, /portal/*...) vai para o app.
     const leitura = request.method === 'GET' || request.method === 'HEAD';

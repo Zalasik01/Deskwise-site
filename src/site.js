@@ -4,6 +4,7 @@ export const EMAIL = 'contato@deskwise.com.br';
 export const NAV = [
   { href: '/recursos', label: 'Recursos' },
   { href: '/como-funciona', label: 'Como funciona' },
+  { href: '/planos', label: 'Planos' },
   { href: '/seguranca', label: 'Segurança' },
   { href: '/sobre', label: 'Sobre' },
 ];
