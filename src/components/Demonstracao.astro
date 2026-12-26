@@ -1,0 +1,114 @@
+---
+const etapas = ['Abertura', 'Triagem', 'Resposta', 'Portal do cliente'];
+---
+<section class="section band" id="demonstracao" aria-labelledby="titulo-demo">
+  <div class="wrap split split-5-7">
+    <div>
+      <h2 id="titulo-demo">Experimente um atendimento</h2>
+      <p class="lede">Uma cliente precisa exportar o relatório de vendas. Abra o chamado, escolha quem vai atender e acompanhe a resposta pelo portal.</p>
+      <p class="soft small">Demonstração com dados fictícios.</p>
+    </div>
+    <div class="ui demo">
+      <ol class="etapas" aria-label="Etapas do atendimento">
+        {etapas.map((etapa, i) => <li aria-current={i === 0 ? 'step' : undefined}>{etapa}</li>)}
+      </ol>
+      <form method="post" action="#demonstracao">
+        <section>
+          <h3 tabindex="-1">Novo chamado</h3>
+          <label>Assunto<input name="assunto" value="Erro ao exportar vendas" required maxlength="100" /></label>
+          <label>Descrição<textarea name="descricao" rows="3" required maxlength="400">O relatório abre, mas o botão de exportar fica desativado.</textarea></label>
+          <button class="btn btn-primary" type="submit">Abrir chamado</button>
+        </section>
+        <section hidden>
+          <h3 tabindex="-1">Fila de atendimento</h3>
+          <div class="chamado">
+            <span class="proto">#2412</span>
+            <strong data-assunto></strong>
+            <span class="pill warn">Primeira resposta em até 1 hora</span>
+          </div>
+          <label>Setor<select name="setor"><option>Suporte técnico</option><option>Implantação</option></select></label>
+          <label>Responsável<select name="responsavel"><option>Marina Costa</option><option>Rafael Lima</option></select></label>
+          <button class="btn btn-primary" type="submit">Assumir chamado</button>
+        </section>
+        <section hidden>
+          <h3 tabindex="-1" data-assunto></h3>
+          <p class="small soft" data-equipe></p>
+          <div class="mensagem"><strong>Ana · Cliente Exemplo</strong><p data-descricao></p></div>
+          <label>Resposta ao cliente<textarea name="resposta" rows="4" required maxlength="600">Ana, selecione o período no topo do relatório. O botão de exportação será habilitado. Pode testar?</textarea></label>
+          <button class="btn btn-primary" type="submit">Enviar resposta</button>
+        </section>
+        <section hidden>
+          <h3 tabindex="-1">Portal do cliente</h3>
+          <div class="chamado">
+            <span class="proto">#2412</span>
+            <strong data-assunto></strong>
+            <span class="pill warn">Aguardando cliente</span>
+          </div>
+          <div class="mensagem"><strong>Ana · Cliente Exemplo</strong><p data-descricao></p></div>
+          <div class="mensagem resposta"><strong data-equipe></strong><p data-resposta></p></div>
+          <a href="/contato" class="btn btn-primary">Agendar demonstração</a>
+        </section>
+        <button class="reiniciar" type="reset" hidden>Recomeçar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('#demonstracao');
+  const form = demo?.querySelector('form');
+  if (demo && form) {
+    const telas = form.querySelectorAll('section');
+    const etapas = demo.querySelectorAll('.etapas li');
+    const reiniciar = form.querySelector<HTMLButtonElement>('.reiniciar');
+    let etapa = 0;
+    function mostrar(indice: number, focar = true) {
+      etapa = indice;
+      telas.forEach((tela, i) => {
+        tela.hidden = i !== etapa;
+        tela.querySelectorAll('input, textarea, select').forEach((campo) => {
+          (campo as HTMLInputElement).disabled = tela.hidden;
+        });
+        if (i === etapa) etapas[i].setAttribute('aria-current', 'step');
+        else etapas[i].removeAttribute('aria-current');
+      });
+      if (reiniciar) reiniciar.hidden = etapa === 0;
+      if (focar) telas[etapa].querySelector('h3')?.focus();
+    }
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      if (etapa >= telas.length - 1) return;
+      const dados = new FormData(form);
+      const preencher = (campo: string, texto: string) => {
+        form.querySelectorAll(`[data-${campo}]`).forEach((no) => { no.textContent = texto; });
+      };
+      if (etapa === 0) {
+        preencher('assunto', String(dados.get('assunto')));
+        preencher('descricao', String(dados.get('descricao')));
+      } else if (etapa === 1) {
+        preencher('equipe', `${dados.get('responsavel')} · ${dados.get('setor')}`);
+      } else {
+        preencher('resposta', String(dados.get('resposta')));
+      }
+      mostrar(etapa + 1);
+    });
+    form.addEventListener('reset', () => mostrar(0));
+    mostrar(0, false);
+  }
+</script>
+
+<style>
+  .demo { min-width: 0; overflow-wrap: anywhere; }
+  .etapas { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 1rem; margin: 0; border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--soft); }
+  .etapas [aria-current] { color: var(--indigo-ink); font-weight: 600; text-decoration: underline; text-underline-offset: .35rem; }
+  form { padding: clamp(1rem, 3vw, 2rem); }
+  section:not([hidden]) { display: grid; gap: 1rem; }
+  h3 { margin: 0; }
+  label { display: grid; gap: .4rem; font-weight: 600; min-width: 0; }
+  input, textarea, select { width: 100%; min-width: 0; padding: .7rem; font: inherit; font-weight: 400; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--paper); }
+  textarea { resize: vertical; }
+  .chamado, .mensagem { display: grid; gap: .5rem; justify-items: start; background: var(--canvas); border-radius: var(--r-m); padding: 1rem; min-width: 0; }
+  .mensagem p { margin: 0; white-space: pre-wrap; }
+  .resposta { background: var(--indigo-wash); }
+  .reiniciar { background: none; border: 0; color: var(--indigo-ink); font: inherit; margin-top: 1rem; cursor: pointer; text-decoration: underline; }
+</style>

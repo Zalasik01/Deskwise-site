@@ -98,8 +98,9 @@
 <style>
   .scene { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; width: 100%; }
   @media (min-width: 720px) { .scene { grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1.15fr); } }
-  [data-at] { opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease; }
-  [data-at].on { opacity: 1; }
+  [data-at] { visibility: hidden; transition: transform 0.4s ease; }
+  .sla-txt .running { color: var(--ink); }
+  [data-at].on { visibility: visible; }
   .bub[data-at], .new[data-at] { transform: translateY(8px); }
   .bub[data-at].on, .new[data-at].on { transform: none; }
 

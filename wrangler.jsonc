@@ -1,5 +1,5 @@
 {
-  // Site institucional DeskWise: assets estaticos (Astro) + Worker so para /api/contato.
+  // Site institucional DeskWise: assets estaticos e Worker para contato, planos e metricas.
   // Dominios: apex e www (o worker redireciona www -> apex). O app fica em app.deskwise.com.br.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "deskwise-site",
@@ -9,6 +9,14 @@
     { "pattern": "www.deskwise.com.br", "custom_domain": true }
   ],
   "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "METRICAS",
+      "database_name": "deskwise-metricas",
+      "database_id": "12256bef-9cfd-45ce-b29a-c573b4250cc3",
+      "migrations_dir": "migrations"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -20,7 +28,7 @@
   }
   // Rate limit de /api/contato: hoje em memoria do Worker (src/worker.js). Para limite global, adicionar
   // um binding "ratelimits" ou regra de rate limiting no WAF.
-  // Secrets (nunca no repo): RESEND_API_KEY e CONTATO_DESTINO
+  // Secrets (nunca no repo): RESEND_API_KEY, CONTATO_DESTINO e METRICAS_SITE_TOKEN
   // npx wrangler secret put RESEND_API_KEY
   // npx wrangler secret put CONTATO_DESTINO
 }

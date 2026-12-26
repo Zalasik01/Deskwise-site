@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE } from './src/site.js';
 
 export default defineConfig({
-  site: 'https://deskwise.com.br',
+  site: SITE,
   output: 'static',
   trailingSlash: 'never',
-  build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  build: { format: 'file', inlineStylesheets: 'always' },
+  integrations: [sitemap()],
 });

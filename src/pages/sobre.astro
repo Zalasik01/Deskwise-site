@@ -13,7 +13,9 @@ import Base from '../layouts/Base.astro';
       <p><a class="btn btn-primary" href="/contato">Falar com a gente</a></p>
     </div>
     <figure class="photo" style="margin:0;aspect-ratio:4/3">
-      <img src="/img/atendente.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Atendente de suporte olhando para a câmera, de headset, com colegas trabalhando ao fundo." />
+      <img src="/img/atendente.webp" srcset="/img/atendente-480.webp 480w, /img/atendente-800.webp 800w, /img/atendente.webp 1200w"
+        sizes="(min-width: 1240px) 541px, (min-width: 960px) 44vw, 92vw"
+        width="1200" height="800" loading="lazy" decoding="async" alt="Atendente de suporte olhando para a câmera, de headset, com colegas trabalhando ao fundo." />
     </figure>
   </div>
   <section class="section-tight band">

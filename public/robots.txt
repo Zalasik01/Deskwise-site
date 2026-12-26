@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Allow: /api/planos$
 
 Sitemap: https://deskwise.com.br/sitemap-index.xml

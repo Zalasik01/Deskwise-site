@@ -1,50 +1,75 @@
 ---
 import '@fontsource/sora/latin-600.css';
-import '@fontsource/instrument-sans/latin-400.css';
-import '@fontsource/instrument-sans/latin-500.css';
-import '@fontsource/instrument-sans/latin-600.css';
+import sora from '@fontsource/sora/files/sora-latin-600-normal.woff2?url';
+import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, APP_URL, EMAIL } from '../site.js';
+import { EMAIL } from '../site.js';
 
 const { title, description, path = '/', home = false, noindex = false } = Astro.props;
-const canonical = SITE + (path === '/' ? '' : path);
+const canonical = new URL(path, Astro.site).href;
 const fullTitle = home ? title : `${title} | DeskWise`;
-const og = SITE + '/og.png';
-const ld = home
-  ? [
+const og = new URL('/og.png', Astro.site).href;
+const ogAlt = 'DeskWise, helpdesk para empresas de software que atendem outras empresas';
+const organizacao = { '@id': new URL('/#organizacao', Astro.site).href };
+const site = { '@id': new URL('/#site', Astro.site).href };
+const ld = noindex ? null : {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': path === '/contato' ? 'ContactPage' : path === '/sobre' ? 'AboutPage' : 'WebPage',
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: 'pt-BR',
+      isPartOf: site,
+      publisher: organizacao,
+    },
+    ...(home ? [
       {
-        '@context': 'https://schema.org',
+        ...site,
+        '@type': 'WebSite',
+        name: 'DeskWise',
+        url: canonical,
+        publisher: organizacao,
+        inLanguage: 'pt-BR',
+      },
+      {
+        ...organizacao,
         '@type': 'Organization',
         name: 'DeskWise',
-        url: SITE,
-        logo: SITE + '/logo.png',
+        url: canonical,
+        logo: new URL('/logo.png', Astro.site).href,
         email: EMAIL,
       },
       {
-        '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'DeskWise',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
-        url: APP_URL,
+        url: canonical,
+        publisher: organizacao,
         description,
         inLanguage: 'pt-BR',
       },
-    ]
-  : null;
+    ] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={sora} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrument} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F5F8FC" />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -56,15 +81,17 @@ const ld = home
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
-    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld).replaceAll('<', '\\u003c')} />}
   </head>
-  <body>
+  <body data-pagina={path}>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <Header path={path} />
     <main id="conteudo" tabindex="-1">
@@ -72,5 +99,6 @@ const ld = home
     </main>
     <Footer />
     <script>import '../scripts/acordeao.js';</script>
+    {!noindex && <script>import '../scripts/metricas.js';</script>}
   </body>
 </html>

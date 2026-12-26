@@ -5,7 +5,8 @@ const { path = '/' } = Astro.props;
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="DeskWise, página inicial">
-      <img src="/logo.png" width="640" height="138" alt="DeskWise" />
+      <img src="/img/deskwise-128.webp" srcset="/img/deskwise-256.webp 2x, /img/deskwise-384.webp 3x"
+        width="128" height="28" alt="DeskWise" />
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-btn>Menu</button>
     <nav class="nav" id="menu-principal" aria-label="Principal" data-menu>

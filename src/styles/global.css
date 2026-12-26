@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   --canvas: #f5f8fc;
   --paper: #ffffff;
@@ -10,7 +18,7 @@
   --cyan: #1ea6c8;
   --mint: #2fc79a;
   --mint-ink: #0c7a5c;
-  --amber: #b45f06;
+  --amber: #994e00;
   --amber-wash: #fdf0dc;
   --red: #b42318;
   --red-wash: #fde8e6;
@@ -22,7 +30,7 @@
   --signal: linear-gradient(90deg, #3b4fd8, #1ea6c8 55%, #2fc79a);
 
   --f-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
-  --f-text: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
 
   --wrap: 1240px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -67,12 +75,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.025em;
   line-height: 1.1;
   margin: 0;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
-h1 { font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.4rem); line-height: 1.03; letter-spacing: -0.035em; }
+h1 { font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.4rem); line-height: 1.03; letter-spacing: -0.035em; text-wrap: balance; }
 h2 { font-size: clamp(1.8rem, 1.1rem + 2.4vw, 2.85rem); }
 h3 { font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.25; }
-p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+p { margin: 0 0 1em; max-width: 62ch; }
 h2 + p, h3 + p { margin-top: 0.9rem; }
 .lede { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); color: var(--soft); line-height: 1.55; max-width: 56ch; }
 .soft { color: var(--soft); }
@@ -251,6 +259,7 @@ h2 + p, h3 + p { margin-top: 0.9rem; }
 .site-footer { background: var(--navy); color: var(--on-navy-soft); padding-block: 4rem 2rem; font-size: 0.95rem; }
 .site-footer a { color: var(--on-navy); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; color: #fff; }
+.site-footer a[href^='mailto:'] { display: inline-flex; align-items: center; min-height: 44px; }
 .foot-grid { display: grid; gap: 2.5rem; margin-bottom: 3rem; }
 @media (min-width: 820px) { .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
 .foot-logo { background: #fff; padding: 0.55rem 0.8rem; border-radius: 10px; display: inline-block; line-height: 0; margin-bottom: 1rem; }
